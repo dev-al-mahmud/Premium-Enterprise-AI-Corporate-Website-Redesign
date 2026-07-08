@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crucifer AI Technologies | Enterprise Ecosystem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --obsidian: #06060a;
+            --obsidian-elevated: #0c0c12;
+            --cobalt: #2b5ea7;
+            --cobalt-dim: rgba(43, 94, 167, 0.15);
+            --cyan: #00e5ff;
+            --orange: #ff6b2b;
+            --orange-glow: rgba(255, 107, 43, 0.4);
+            --gold: #c5a059;
+            --crimson: #8b1a2b;
+            --font-display: 'Montserrat', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --spacing-xs: 8px; --spacing-sm: 16px; --spacing-md: 24px; --spacing-lg: 48px; --spacing-xl: 80px; --spacing-xxl: 120px;
+            --radius-sm: 4px; --radius-md: 8px;
+            --border-grid: 1px solid var(--cobalt-dim);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background-color: var(--obsidian); color: #e0e0e0; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: var(--font-display); color: #ffffff; letter-spacing: -0.03em; font-weight: 700; }
+        h1 { font-size: 4rem; line-height: 1.1; margin-bottom: var(--spacing-md); }
+        h2 { font-size: 3rem; margin-bottom: var(--spacing-lg); }
+        h3 { font-size: 1.5rem; margin-bottom: var(--spacing-sm); }
+        p { margin-bottom: var(--spacing-sm); color: #a0a0a8; }
+        .text-mono { font-family: var(--font-mono); color: var(--cyan); font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; }
+        .text-gold { color: var(--gold); } .text-cyan { color: var(--cyan); } .text-orange { color: var(--orange); } .text-crimson { color: var(--crimson); }
+        .container { max-width: 1320px; margin: 0 auto; padding: 0 var(--spacing-md); }
+        .section-pad { padding: var(--spacing-xxl) 0; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-md); }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-lg); }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-md); }
+        
+        .btn { display: inline-flex; align-items: center; padding: 14px 28px; font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; border-radius: var(--radius-sm); transition: all 0.3s ease; cursor: pointer; border: none; }
+        .btn-primary { background-color: var(--orange); color: #fff; box-shadow: 0 0 0px var(--orange-glow); }
+        .btn-primary:hover { box-shadow: 0 0 20px var(--orange-glow); transform: translateY(-2px); }
+        .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-ghost:hover { border-color: var(--cobalt); background: rgba(43, 94, 167, 0.1); }
+        .btn-gold { background-color: var(--gold); color: var(--obsidian); }
+
+        .bento-card { background: rgba(12, 12, 18, 0.6); border: var(--border-grid); border-radius: var(--radius-md); padding: var(--spacing-lg); position: relative; overflow: hidden; transition: all 0.4s ease; display: flex; flex-direction: column; }
+        .bento-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(255,255,255,0.02), transparent 60%); pointer-events: none; }
+        .bento-card:hover { border-color: rgba(43, 94, 167, 0.4); box-shadow: 0 0 30px rgba(0,0,0,0.8); }
+        
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(6, 6, 10, 0.85); backdrop-filter: blur(12px); border-bottom: var(--border-grid); }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .nav-logo-text { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: #fff; margin-left: 12px; display: flex; align-items: center; gap: 8px; }
+        .nav-logo-text span { color: var(--orange); }
+        .nav-links { display: flex; gap: var(--spacing-lg); align-items: center; }
+        .nav-links a { color: #a0a0a8; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: #fff; }
+        .mobile-toggle { display: none; background: none; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px; border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font-mono); font-size: 0.8rem; }
+
+        .hero { padding-top: 160px; padding-bottom: var(--spacing-xxl); position: relative; }
+        .hero-schematic-bg { position: absolute; top: 10%; right: -5%; width: 500px; height: 500px; border: 1px dashed var(--cobalt-dim); border-radius: 50%; opacity: 0.3; pointer-events: none; }
+        .hero-ctas { display: flex; gap: var(--spacing-sm); margin-top: var(--spacing-lg); }
+
+        .trust-bar { border-top: var(--border-grid); border-bottom: var(--border-grid); padding: var(--spacing-sm) 0; }
+        .trust-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .trust-item { font-family: var(--font-mono); font-size: 0.75rem; color: #606068; display: flex; align-items: center; gap: 8px; }
+        .trust-dot { width: 6px; height: 6px; background-color: var(--cobalt); border-radius: 50%; }
+
+        .flywheel-container { position: relative; height: 500px; display: flex; justify-content: center; align-items: center; margin-top: var(--spacing-lg); }
+        .flywheel-center { width: 160px; height: 160px; border: 2px solid var(--cobalt); border-radius: 50%; display: flex; justify-content: center; align-items: center; position: relative; z-index: 2; background: var(--obsidian); }
+        .flywheel-center::after { content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--cyan); animation: spin 6s linear infinite; }
+        .flywheel-node { position: absolute; width: 220px; text-align: center; background: var(--obsidian-elevated); padding: var(--spacing-sm); border: var(--border-grid); border-radius: var(--radius-md); }
+        .node-academy { top: 0; left: 50%; transform: translateX(-50%); border-color: rgba(197, 160, 89, 0.3); }
+        .node-raise { bottom: 20px; left: 10%; border-color: rgba(0, 229, 255, 0.3); }
+        .node-paws { bottom: 20px; right: 10%; border-color: rgba(255, 107, 43, 0.3); }
+        .flywheel-line { position: absolute; background: var(--cobalt-dim); z-index: 1; }
+        .line-1 { width: 1px; height: 130px; top: 150px; left: 50%; transform: translateX(-50%); }
+        .line-2 { width: 180px; height: 1px; bottom: 130px; left: 24%; transform: rotate(20deg); }
+        .line-3 { width: 180px; height: 1px; bottom: 130px; right: 24%; transform: rotate(-20deg); }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .section-divider { height: 1px; background: var(--border-grid); width: 100%; }
+        
+        .pipeline-phase { border-left: 2px solid var(--cobalt-dim); padding-left: var(--spacing-md); margin-bottom: var(--spacing-md); transition: border-color 0.3s; }
+        .pipeline-phase:hover { border-color: var(--gold); }
+        .pipeline-phase.active-phase { border-color: var(--gold); }
+
+        .stat-block { text-align: center; padding: var(--spacing-md); border: var(--border-grid); border-radius: var(--radius-md); }
+        .stat-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; color: var(--cyan); line-height: 1; }
+        .stat-label { font-family: var(--font-mono); font-size: 0.7rem; color: #606068; margin-top: 8px; }
+
+        .avatar-box { width: 100%; height: 200px; background: linear-gradient(135deg, rgba(43, 94, 167, 0.1) 0%, rgba(6, 6, 10, 0.8) 100%); border-radius: var(--radius-sm); margin-top: auto; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--cobalt-dim); }
+        .avatar-box::after { content: 'HYPER-REALISTIC AVATAR FRAMEWORK V1.0'; font-family: var(--font-mono); font-size: 0.6rem; color: var(--cobalt); letter-spacing: 0.1em; text-align: center; padding: 10px;}
+        
+        .leader-card { text-align: center; }
+        .leader-portrait { width: 120px; height: 120px; background: #1a1a24; border-radius: 50%; margin: 0 auto var(--spacing-sm); border: 2px solid var(--cobalt-dim); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.6rem; color: #606068; }
+
+        footer { border-top: var(--border-grid); padding: var(--spacing-xl) 0 var(--spacing-lg); background: #030305; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--spacing-lg); margin-bottom: var(--spacing-xl); }
+        .footer-link-list { list-style: none; } .footer-link-list li { margin-bottom: 12px; }
+        .footer-link-list a { color: #606068; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; } .footer-link-list a:hover { color: #fff; }
+        .footer-bottom { border-top: var(--border-grid); padding-top: var(--spacing-md); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.75rem; color: #404048; }
+
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1024px) {
+            .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            h1 { font-size: 3rem; } h2 { font-size: 2.2rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: fixed; top: 80px; left: 0; width: 100%; height: calc(100vh - 80px); background: rgba(6, 6, 10, 0.98); flex-direction: column; justify-content: center; align-items: center; gap: var(--spacing-lg); }
+            .nav-links.open { display: flex; }
+            .mobile-toggle { display: block; }
+            .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+            .hero { padding-top: 120px; } h1 { font-size: 2.5rem; }
+            .hero-ctas { flex-direction: column; }
+            .flywheel-container { height: auto; display: flex; flex-direction: column; gap: var(--spacing-md); }
+            .flywheel-center { margin-bottom: var(--spacing-md); }
+            .flywheel-node { position: relative; top: auto; left: auto; right: auto; bottom: auto; transform: none; width: 100%; }
+            .flywheel-line { display: none; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-inner">
+            <div style="display: flex; align-items: center;">
+                <!-- PARENT LOGO SVG: 'C' circuit loop, kinetic copper triangle, golden halo, crimson structural horns -->
+                <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 C80 10, 90 30, 90 50 C90 70, 80 90, 50 90 C20 90, 10 70, 10 50" stroke="#2b5ea7" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <circle cx="50" cy="50" r="45" stroke="#c5a059" stroke-width="1" opacity="0.5"/>
+                    <path d="M40 65 L50 35 L60 65 Z" fill="#ff6b2b"/>
+                    <path d="M15 30 L5 10 M85 30 L95 10" stroke="#8b1a2b" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <div class="nav-logo-text"><span>C</span>RUCIFER AI</div>
+            </div>
+            <nav class="nav-links" id="mobileNav">
+                <a href="#ecosystem">Ecosystem</a>
+                <a href="#academy">Academy</a>
+                <a href="#raise">RAISE</a>
+                <a href="#paws">PAWS</a>
+                <a href="#leadership">Leadership</a>
+                <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Enterprise Audit</a>
+            </nav>
+            <button class="mobile-toggle" onclick="document.getElementById('mobileNav').classList.toggle('open')">MENU</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HOMEPAGE: HERO -->
+        <section class="hero section-pad" data-cms="true">
+            <div class="hero-schematic-bg"></div>
+            <div class="container">
+                <div style="max-width: 800px; position: relative; z-index: 2;">
+                    <span class="text-mono reveal">Global Deep-Tech Infrastructure | Dubai HQ</span>
+                    <h1 class="reveal" style="transition-delay: 0.1s;">Redefining Human Potential Through Intelligent Automation.</h1>
+                    <p class="reveal" style="transition-delay: 0.2s; max-width: 600px;">[Insert Approved Copy Here: Description of Crucifer AI Technologies Global L.L.C. as a deep-tech AI and Machine Learning company operating across three interconnected business verticals.]</p>
+                    <div class="hero-ctas reveal" style="transition-delay: 0.3s;">
+                        <a href="#raise" class="btn btn-primary">Explore Enterprise Solutions</a>
+                        <a href="#ecosystem" class="btn btn-ghost">View Ecosystem Matrix</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOMEPAGE: TRUST BAR -->
+        <section class="trust-bar">
+            <div class="container trust-inner">
+                <div class="trust-item"><div class="trust-dot"></div> DUBAI HEADQUARTERS</div>
+                <div class="trust-item"><div class="trust-dot"></div> KHDA APPROVED ACADEMY</div>
+                <div class="trust-item"><div class="trust-dot"></div> FULLY CAPITALIZED ENTITY</div>
+                <div class="trust-item"><div class="trust-dot"></div> PROPRIETARY R&D ENGINE</div>
+            </div>
+        </section>
+
+        <!-- HOMEPAGE: STRATEGIC FLYWHEEL -->
+        <section class="section-pad" id="ecosystem">
+            <div class="container">
+                <span class="text-mono reveal">System Architecture</span>
+                <h2 class="reveal">The Strategic Flywheel</h2>
+                <p class="reveal" style="max-width: 800px;">[Insert Approved Copy Here: Explanation of the closed-loop intelligence matrix and three specialized verticals.]</p>
+                
+                <div class="flywheel-container reveal">
+                    <div class="flywheel-line line-1"></div>
+                    <div class="flywheel-line line-2"></div>
+                    <div class="flywheel-line line-3"></div>
+                    
+                    <div class="flywheel-center">
+                        <span class="text-mono" style="color: #fff; text-align: center; font-size: 0.7rem;">CAT<br>ECOSYSTEM</span>
+                    </div>
+
+                    <div class="flywheel-node node-academy">
+                        <!-- ACADEMY LOGO SVG: 'C' circuit ring within classic academic cap and structural laurel wreath -->
+                        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto 8px;">
+                            <path d="M50 20 C70 20, 80 35, 80 50 C80 65, 70 80, 50 80 C30 80, 20 65, 20 50" stroke="#c5a059" stroke-width="3" fill="none"/>
+                            <path d="M50 15 L20 35 L50 45 L80 35 Z" fill="none" stroke="#c5a059" stroke-width="2"/>
+                            <path d="M35 60 C30 50, 30 40, 40 30 M65 60 C70 50, 70 40, 60 30" stroke="#c5a059" stroke-width="2" fill="none"/>
+                        </svg>
+                        <h3 style="font-size: 1.1rem; margin-top: 0;">Crucifer Academy</h3>
+                        <p style="font-size: 0.8rem; color: #606068; margin: 0;">Human Capital Engine</p>
+                    </div>
+
+                    <div class="flywheel-node node-raise">
+                        <!-- RAISE LOGO SVG: Core ring into dynamic ascending bar chart and growth line, orange delta indicator -->
+                        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto 8px;">
+                            <path d="M50 20 C70 20, 80 35, 80 50 C80 65, 70 80, 50 80" stroke="#00e5ff" stroke-width="3" fill="none"/>
+                            <rect x="20" y="60" width="10" height="20" fill="#2b5ea7"/>
+                            <rect x="35" y="45" width="10" height="35" fill="#00e5ff"/>
+                            <rect x="50" y="30" width="10" height="50" fill="#00e5ff"/>
+                            <path d="M70 25 L75 15 L80 25 Z" fill="#ff6b2b"/>
+                        </svg>
+                        <h3 style="font-size: 1.1rem; margin-top: 0;">Crucifer RAISE</h3>
+                        <p style="font-size: 0.8rem; color: #606068; margin: 0;">Enterprise AI Solutions</p>
+                    </div>
+
+                    <div class="flywheel-node node-paws">
+                        <!-- PAWS LOGO SVG: Neural asset line into multi-dimensional digital book, ascending code pillar, orange starburst -->
+                        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto 8px;">
+                            <path d="M30 80 L30 40 L70 40 L70 80 Z" stroke="#ff6b2b" stroke-width="2" fill="none"/>
+                            <path d="M35 60 L65 60 M35 50 L65 50 M35 70 L65 70" stroke="#2b5ea7" stroke-width="1"/>
+                            <path d="M70 20 L75 10 L80 20 M65 25 L75 5 L85 25 M60 30 L75 0 L90 30" stroke="#ff6b2b" stroke-width="1" fill="none"/>
+                        </svg>
+                        <h3 style="font-size: 1.1rem; margin-top: 0;">The PAWS Engine</h3>
+                        <p style="font-size: 0.8rem; color: #606068; margin: 0;">Proprietary R&D Labs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- INTERNAL PAGE 1: THE ACADEMY -->
+        <section class="section-pad" id="academy" data-cms="true">
+            <div class="container grid-2">
+                <div class="reveal">
+                    <span class="text-mono text-gold">Vertical 01 | Human Capital Engine</span>
+                    <h2>The Academy</h2>
+                    <p>[Insert Approved Copy Here: Elite, selective, rigorous, institutional messaging. The Admissions Crucible. Gated curriculum progression. Corporate talent pipeline.]</p>
+                    <a href="#" class="btn btn-gold" style="margin-top: var(--spacing-md);">Enter the Crucible</a>
+                </div>
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <div style="border: var(--border-grid); border-radius: var(--radius-md); padding: var(--spacing-lg); background: rgba(12,12,18,0.6);">
+                        <span class="text-mono text-gold" style="font-size: 0.75rem;">Gated Curriculum Progression</span>
+                        <div style="margin-top: var(--spacing-md);">
+                            <div class="pipeline-phase active-phase">
+                                <span class="text-mono" style="font-size: 0.7rem;">Phase 01 | The Fuel</span>
+                                <p style="font-size: 0.85rem; margin: 4px 0 0;">[Insert Approved Copy: Phase 1 Description]</p>
+                            </div>
+                            <div class="pipeline-phase">
+                                <span class="text-mono" style="font-size: 0.7rem;">Phase 02 | The Forge</span>
+                                <p style="font-size: 0.85rem; margin: 4px 0 0;">[Insert Approved Copy: Phase 2 Description]</p>
+                            </div>
+                            <div class="pipeline-phase">
+                                <span class="text-mono" style="font-size: 0.7rem;">Phase 03 | The Architecture</span>
+                                <p style="font-size: 0.85rem; margin: 4px 0 0;">[Insert Approved Copy: Phase 3 Description]</p>
+                            </div>
+                            <div class="pipeline-phase">
+                                <span class="text-mono" style="font-size: 0.7rem; color: var(--crimson);">Phase 04 | The Crucible</span>
+                                <p style="font-size: 0.85rem; margin: 4px 0 0; color: var(--crimson);">[Insert Approved Copy: Elite Challenge / Filtering Mechanism]</p>
+                            </div>
+                        </div>
+                        <div style="margin-top: var(--spacing-md); padding-top: var(--spacing-sm); border-top: 1px solid rgba(139, 26, 43, 0.3);">
+                            <span class="text-mono" style="font-size: 0.7rem; color: var(--crimson);">⚠ SYSTEM GUARDRAIL: HIGH-AGENCY SELECTION ACTIVE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- INTERNAL PAGE 2: CRUCIFER RAISE -->
+        <section class="section-pad" id="raise" style="background: linear-gradient(180deg, var(--obsidian) 0%, var(--obsidian-elevated) 100%);" data-cms="true">
+            <div class="container">
+                <span class="text-mono text-cyan">Vertical 02 | Enterprise AI Solutions</span>
+                <h2 class="reveal">Crucifer RAISE</h2>
+                <p class="reveal" style="max-width: 800px;">[Insert Approved Copy Here: Boardroom-level credibility. Proprietary machine learning. ROI-driven transformation. Custom AI asset creation. Balance-sheet asset strategy.]</p>
+                
+                <div class="grid-4 reveal" style="margin-top: var(--spacing-lg);">
+                    <div class="stat-block">
+                        <div class="stat-num">200%</div>
+                        <div class="stat-label">Hard & Soft ROI Framework</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-num text-orange">4x</div>
+                        <div class="stat-label">Crucifer Squad Model</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-num" style="color: var(--gold);">∞</div>
+                        <div class="stat-label">Scalable Enterprise Assets</div>
+                    </div>
+                    <div class="stat-block" style="display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(255, 107, 43, 0.1); border-color: rgba(255, 107, 43, 0.3);">
+                        <a href="#" class="btn btn-primary">Initiate Workflow Audit</a>
+                    </div>
+                </div>
+
+                <div class="grid-2 reveal" style="margin-top: var(--spacing-lg);">
+                    <div class="bento-card">
+                        <h3 style="font-size: 1.2rem;">Exception-Handling Visual</h3>
+                        <p style="font-size: 0.9rem;">[Insert Approved Copy: How RAISE handles enterprise exceptions and automates operational drag.]</p>
+                        <div style="margin-top: auto; padding-top: var(--spacing-sm); border-top: var(--border-grid);">
+                            <span class="text-mono" style="font-size: 0.7rem; color: var(--cobalt);">DATA GRID VISUALIZATION PLACEHOLDER</span>
+                        </div>
+                    </div>
+                    <div class="bento-card">
+                        <h3 style="font-size: 1.2rem;">Balance-Sheet Strategy</h3>
+                        <p style="font-size: 0.9rem;">[Insert Approved Copy: Transitioning AI from operational expense to balance-sheet asset.]</p>
+                        <div style="margin-top: auto; padding-top: var(--spacing-sm); border-top: var(--border-grid);">
+                            <span class="text-mono" style="font-size: 0.7rem; color: var(--cobalt);">FINANCIAL MODEL SCHEMATIC PLACEHOLDER</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- INTERNAL PAGE 3: THE PAWS ENGINE -->
+        <section class="section-pad" id="paws" data-cms="true">
+            <div class="container grid-2">
+                <div class="reveal">
+                    <span class="text-mono text-orange">Vertical 03 | Research & Development Labs</span>
+                    <h2>The PAWS Engine</h2>
+                    <p>[Insert Approved Copy Here: Serious proprietary R&D. LMM pipeline concept. Knowledge ingestion architecture. Semantic routing. Voice formulation.]</p>
+                    <div style="margin-top: var(--spacing-md); border: var(--border-grid); padding: var(--spacing-sm); border-radius: var(--radius-sm); background: rgba(255,255,255,0.02);">
+                        <span class="text-mono" style="font-size: 0.75rem;">R&D Pipeline Status</span>
+                        <div style="display: flex; gap: 5px; margin-top: 10px;">
+                            <div style="flex:1; height: 4px; background: var(--orange); border-radius: 2px;"></div>
+                            <div style="flex:1; height: 4px; background: var(--orange); border-radius: 2px; opacity: 0.6;"></div>
+                            <div style="flex:1; height: 4px; background: var(--orange); border-radius: 2px; opacity: 0.3;"></div>
+                            <div style="flex:1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px;"></div>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-primary" style="margin-top: var(--spacing-md);">Access R&D Roadmap</a>
+                </div>
+                <div class="bento-card reveal" style="transition-delay: 0.1s;">
+                    <span class="text-mono text-orange" style="font-size: 0.75rem;">News Anchor Visual Modeling</span>
+                    <!-- Avatar Framework V1.0: Immaculate, broadcast-quality 'News Anchor Style' captures -->
+                    <div class="avatar-box"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- INTERNAL PAGE 4: LEADERSHIP & CAPITAL STRUCTURE -->
+        <section class="section-pad" id="leadership" data-cms="true">
+            <div class="container">
+                <div style="text-align: center; max-width: 800px; margin: 0 auto var(--spacing-xl);">
+                    <span class="text-mono">Corporate Trust & Capital</span>
+                    <h2 class="reveal">Leadership & The Capital Structure</h2>
+                    <p class="reveal" style="margin: 0 auto;">[Insert Approved Copy Here: Mature, stable, capital-backed, credible. Dubai HQ positioning. Parent company / capital structure visual. Global deployment presence.]</p>
+                </div>
+
+                <div class="grid-2 reveal" style="margin-bottom: var(--spacing-xl);">
+                    <div class="bento-card" style="align-items: center; justify-content: center; text-align: center; min-height: 300px;">
+                        <span class="text-mono" style="font-size: 0.75rem; color: #606068; margin-bottom: var(--spacing-sm); display: block;">PARENT COMPANY / CAPITAL STRUCTURE VISUAL</span>
+                        <!-- Abstract representation of Capital Structure -->
+                        <svg width="200" height="100" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="50" y="10" width="100" height="30" stroke="#c5a059" stroke-width="1" fill="rgba(197, 160, 89, 0.1)"/>
+                            <text x="100" y="30" fill="#c5a059" font-family="JetBrains Mono" font-size="8" text-anchor="middle">CAT GLOBAL L.L.C</text>
+                            <line x1="100" y1="40" x2="100" y2="60" stroke="#2b5ea7" stroke-width="1"/>
+                            <rect x="10" y="60" width="50" height="30" stroke="#2b5ea7" stroke-width="1" fill="rgba(43, 94, 167, 0.1)"/>
+                            <text x="35" y="80" fill="#2b5ea7" font-family="JetBrains Mono" font-size="6" text-anchor="middle">ACADEMY</text>
+                            <rect x="75" y="60" width="50" height="30" stroke="#00e5ff" stroke-width="1" fill="rgba(0, 229, 255, 0.1)"/>
+                            <text x="100" y="80" fill="#00e5ff" font-family="JetBrains Mono" font-size="6" text-anchor="middle">RAISE</text>
+                            <rect x="140" y="60" width="50" height="30" stroke="#ff6b2b" stroke-width="1" fill="rgba(255, 107, 43, 0.1)"/>
+                            <text x="165" y="80" fill="#ff6b2b" font-family="JetBrains Mono" font-size="6" text-anchor="middle">PAWS</text>
+                        </svg>
+                    </div>
+                    <div class="bento-card" style="justify-content: center;">
+                        <span class="text-mono" style="font-size: 0.75rem; color: #606068; margin-bottom: var(--spacing-sm); display: block;">DUBAI HQ & GLOBAL DEPLOYMENT</span>
+                        <p style="font-size: 0.9rem;">[Insert Approved Copy: Details on Dubai headquarters, investment strength, and global reach.]</p>
+                    </div>
+                </div>
+
+                <div class="grid-2 reveal">
+                    <!-- Executive Leader Portfolios: Studio-grade, monochrome portrait imagery -->
+                    <div class="bento-card leader-card">
+                        <div class="leader-portrait">MONOCHROME<br>PORTRAIT</div>
+                        <h3 style="font-size: 1.2rem;">Dr. Christopher Richard</h3>
+                        <p style="font-size: 0.85rem; margin: 0; color: var(--cobalt);">[Insert Approved Title]</p>
+                        <p style="font-size: 0.85rem;">[Insert Approved Copy: Multi-decade market experience and authority.]</p>
+                    </div>
+                    <div class="bento-card leader-card">
+                        <div class="leader-portrait">MONOCHROME<br>PORTRAIT</div>
+                        <h3 style="font-size: 1.2rem;">Jesintha Louis</h3>
+                        <p style="font-size: 0.85rem; margin: 0; color: var(--cobalt);">[Insert Approved Title]</p>
+                        <p style="font-size: 0.85rem;">[Insert Approved Copy: Multi-decade market experience and authority.]</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- INTERNAL PAGE 5: CAREERS -->
+        <section class="section-pad" id="careers" style="background: linear-gradient(180deg, var(--obsidian) 0%, var(--obsidian-elevated) 100%);" data-cms="true">
+            <div class="container">
+                <div style="max-width: 800px; margin-bottom: var(--spacing-xl);">
+                    <span class="text-mono text-crimson">High-Performance Selection</span>
+                    <h2 class="reveal">Careers — The Outlier Network</h2>
+                    <p class="reveal">[Insert Approved Copy Here: Recruitment manifesto. Looking for outliers, not ordinary employees. Hiring crucible. Selection flow.]</p>
+                </div>
+
+                <div class="grid-3 reveal">
+                    <div class="bento-card" style="border-color: rgba(139, 26, 43, 0.3);">
+                        <span class="text-mono text-crimson" style="font-size: 0.75rem;">Role Blueprint</span>
+                        <h3 style="font-size: 1.1rem; margin-top: var(--spacing-sm);">[Insert Role Title]</h3>
+                        <p style="font-size: 0.85rem; flex-grow: 1;">[Insert Approved Copy: Brief role description emphasizing high-agency and technical rigor.]</p>
+                        <a href="#" class="btn btn-ghost" style="margin-top: var(--spacing-sm); padding: 10px; font-size: 0.85rem; width: 100%; justify-content: center;">View Technical Challenge</a>
+                    </div>
+                    <div class="bento-card" style="border-color: rgba(139, 26, 43, 0.3);">
+                        <span class="text-mono text-crimson" style="font-size: 0.75rem;">Role Blueprint</span>
+                        <h3 style="font-size: 1.1rem; margin-top: var(--spacing-sm);">[Insert Role Title]</h3>
+                        <p style="font-size: 0.85rem; flex-grow: 1;">[Insert Approved Copy: Brief role description emphasizing high-agency and technical rigor.]</p>
+                        <a href="#" class="btn btn-ghost" style="margin-top: var(--spacing-sm); padding: 10px; font-size: 0.85rem; width: 100%; justify-content: center;">View Technical Challenge</a>
+                    </div>
+                    <div class="bento-card" style="border-color: rgba(139, 26, 43, 0.3);">
+                        <span class="text-mono text-crimson" style="font-size: 0.75rem;">Role Blueprint</span>
+                        <h3 style="font-size: 1.1rem; margin-top: var(--spacing-sm);">[Insert Role Title]</h3>
+                        <p style="font-size: 0.85rem; flex-grow: 1;">[Insert Approved Copy: Brief role description emphasizing high-agency and technical rigor.]</p>
+                        <a href="#" class="btn btn-ghost" style="margin-top: var(--spacing-sm); padding: 10px; font-size: 0.85rem; width: 100%; justify-content: center;">View Technical Challenge</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- GLOBAL FOOTER MATRIX -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div style="display: flex; align-items: center; margin-bottom: var(--spacing-md);">
+                        <svg width="30" height="30" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 10 C80 10, 90 30, 90 50 C90 70, 80 90, 50 90 C20 90, 10 70, 10 50" stroke="#2b5ea7" stroke-width="4" stroke-linecap="round" fill="none"/>
+                            <circle cx="50" cy="50" r="45" stroke="#c5a059" stroke-width="1" opacity="0.5"/>
+                            <path d="M40 65 L50 35 L60 65 Z" fill="#ff6b2b"/>
+                            <path d="M15 30 L5 10 M85 30 L95 10" stroke="#8b1a2b" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                        <div class="nav-logo-text" style="font-size: 1rem; margin-left: 8px;"><span>C</span>RUCIFER AI</div>
+                    </div>
+                    <p style="max-width: 300px; font-size: 0.85rem; color: #606068;">[Insert Approved Copy: Short corporate descriptor.]</p>
+                </div>
+                <div>
+                    <h4 style="font-size: 1rem; margin-bottom: var(--spacing-sm); color: #a0a0a8;">Ecosystem</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="#academy">The Academy</a></li>
+                        <li><a href="#raise">Crucifer RAISE</a></li>
+                        <li><a href="#paws">The PAWS Engine</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-size: 1rem; margin-bottom: var(--spacing-sm); color: #a0a0a8;">Corporate</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="#leadership">Leadership</a></li>
+                        <li><a href="#">Capital Structure</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-size: 1rem; margin-bottom: var(--spacing-sm); color: #a0a0a8;">Legal</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">KHDA Permits</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 CRUCIFER AI TECHNOLOGIES GLOBAL L.L.C. ALL RIGHTS RESERVED. Design By Al Mahmud.</span>
+                <span>DUBAI, UAE</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Logic
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) { el.classList.add('active'); }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>
